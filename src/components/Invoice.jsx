@@ -42,7 +42,7 @@ const useBrand = () => {
         setBrand(brandCache);
       })
       .catch(() => {
-        // The fallback is already on the page; an invoice without a GSTIN line
+        // The fallback is already on the page; an invoice without a licence line
         // is still an invoice.
       });
     return () => controller.abort();
@@ -125,7 +125,6 @@ export const InvoiceSheet = ({ order }) => {
           <p className="text-xs text-slate-600">
             {[brand.phone, brand.email].filter(Boolean).join(' · ')}
           </p>
-          {brand.gstin ? <p className="text-xs text-slate-600">GSTIN: {brand.gstin}</p> : null}
           {brand.licence ? <p className="text-xs text-slate-600">{brand.licence}</p> : null}
         </div>
         <div className="text-right">
