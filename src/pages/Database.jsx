@@ -45,12 +45,11 @@ const Headline = ({ status }) => {
       <div className="flex items-start gap-3 rounded-xl border border-slate-200 bg-white px-4 py-3.5 shadow-sm">
         <Info size={16} className="mt-0.5 shrink-0 text-slate-400" />
         <div className="min-w-0">
-          <p className="text-sm font-semibold text-slate-900">Running on the JSON files</p>
+          <p className="text-sm font-semibold text-slate-900">Demo data, kept in this browser</p>
           <p className="mt-0.5 text-xs leading-relaxed text-slate-600">
-            The catalogue, orders and the stock ledger are read from and written back to{' '}
-            <code className="rounded bg-slate-100 px-1 py-0.5 text-[11px]">src/data</code>. That
-            works, and it is what the shop ships with — but enquiries, contact messages and
-            newsletter addresses are held only for as long as the API is running.
+            This admin is a demo with no server behind it. The catalogue and the sample orders,
+            enquiries and messages are saved in this browser’s local storage, so changes survive a
+            reload here but nobody else sees them. “Reset demo data” below puts everything back.
           </p>
         </div>
       </div>
@@ -117,46 +116,6 @@ const Stat = ({ label, value, hint, tone = 'slate' }) => (
 
 /* -------------------------------- setup ---------------------------------- */
 
-/**
- * What to type, for the person who has a database and no idea where the
- * setting lives. Shown only while there is no connection string, because after
- * that it is answering a question nobody is asking any more.
- */
-const SetupNote = () => (
-  <Card
-    title="Moving onto MySQL or MariaDB"
-    subtitle="One setting, then restart the API — nothing else changes"
-  >
-    <ol className="grid gap-3 text-xs leading-relaxed text-slate-600">
-      <li>
-        <span className="font-semibold text-slate-800">1. Create an empty database.</span> Anything
-        will do — a local MySQL, a MariaDB on the shop's own server, or whatever the host provides.
-        The API creates its own tables.
-      </li>
-      <li>
-        <span className="font-semibold text-slate-800">2. Put the connection string in</span>{' '}
-        <code className="rounded bg-slate-100 px-1 py-0.5">api/GopiCrackers.Api/appsettings.json</code>:
-        <pre className="mt-1.5 overflow-x-auto rounded-lg bg-slate-900 p-3 text-[11px] leading-relaxed text-slate-200">
-{`"Storefront": {
-  "Database": {
-    "ConnectionString": "Server=localhost;Port=3306;Database=gopicrackers;User ID=gopi;Password=…;",
-    "ServerVersion": "8.0.36-mysql"
-  }
-}`}
-        </pre>
-        <span className="mt-1.5 block">
-          The environment variable <code className="rounded bg-slate-100 px-1 py-0.5">ConnectionStrings__GopiCrackers</code>{' '}
-          works too, which is usually easier on a managed host.
-        </span>
-      </li>
-      <li>
-        <span className="font-semibold text-slate-800">3. Restart the API.</span> It applies the
-        schema, copies the current catalogue, order book and stock ledger across, and carries on.
-        Nothing is lost and nothing needs re-entering.
-      </li>
-    </ol>
-  </Card>
-);
 
 /* --------------------------------- page ---------------------------------- */
 
@@ -436,7 +395,30 @@ export const Database = () => {
           </div>
         </Card>
       ) : (
-        <SetupNote />
+        <Card title="Demo data">
+          <div className="grid gap-3 sm:grid-cols-2">
+            <Action
+              title="Reset demo data"
+              hint="Puts the catalogue, orders, stock ledger, enquiries and messages back to the starting sample data. Every change made in this browser is lost."
+              label="Reset"
+              danger
+              busy={busy === 'reset'}
+              disabled={Boolean(busy)}
+              onClick={() => {
+                if (!window.confirm('Reset all demo data? Every change made in this browser is lost.')) return;
+                run(
+                  'reset',
+                  async () => {
+                    const result = await adminApi.database.seed(true);
+                    await reloadCatalogue();
+                    return result;
+                  },
+                  (r) => `Demo data reset — ${formatNumber(r.products)} products, ${formatNumber(r.orders)} orders`,
+                );
+              }}
+            />
+          </div>
+        </Card>
       )}
 
       {connected ? (

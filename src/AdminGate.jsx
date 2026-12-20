@@ -113,9 +113,8 @@ export const AdminGate = ({ children }) => {
         </Button>
 
         <p className="mt-4 text-[11px] leading-relaxed text-slate-500">
-          One shared passcode, sent in plain text, with no accounts or audit trail.
-          Fine on the shop’s own network — put real authentication in front of this
-          before exposing it to the internet.
+          This is a demo. Type any passcode to look around — the data is sample data
+          and every change stays in this browser.
         </p>
       </form>
     </div>

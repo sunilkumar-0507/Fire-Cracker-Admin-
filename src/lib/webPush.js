@@ -12,7 +12,7 @@
  *   the Home Screen and opened from there. In a Safari tab there is no
  *   PushManager at all, which is why that case gets its own state.
  */
-import { adminApi } from '@/lib/api';
+import { adminApi, DEMO } from '@/lib/api';
 
 const SW_URL = '/sw.js';
 
@@ -35,6 +35,8 @@ const hasPush = () =>
  * - `on` / `off`.
  */
 export const pushState = async () => {
+  // Demo build: there is no server to send notifications from.
+  if (DEMO) return 'unsupported';
   if (!hasPush()) return isIos() && !isStandalone() ? 'needs-home-screen' : 'unsupported';
   if (Notification.permission === 'denied') return 'denied';
   if (Notification.permission !== 'granted') return 'off';

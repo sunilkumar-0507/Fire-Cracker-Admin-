@@ -23,6 +23,10 @@ export const App = ({ offline = false, offlineReason }) => (
       </div>
     ) : null}
 
+    <div className="bg-amber-400 px-4 py-1.5 text-center text-xs font-medium text-slate-900">
+      Demo admin · sample data · changes are saved only in this browser
+    </div>
+
     <RouterProvider router={router} />
 
     <Toaster

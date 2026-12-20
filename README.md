@@ -1,4 +1,20 @@
-# Gopi Crackers — shop admin
+# Gopi Crackers — shop admin (DEMO)
+
+> **This repository is a demo.** The admin no longer talks to the live API.
+> Every call is answered in the browser by `src/demo/backend.js`: the catalogue
+> starts from the JSON in `src/demo/`, sample orders, enquiries, messages and
+> newsletter sign-ups are generated on first visit, and every change is saved
+> to the browser's `localStorage`. **Any passcode unlocks it.** Push
+> notifications are switched off. "Reset demo data" on the Database screen puts
+> everything back to the starting point.
+>
+> ```bash
+> npm install
+> npm run dev     # :5174
+> npm run build   # static site in dist/, deployable anywhere
+> ```
+>
+> The notes below describe the original, API-backed setup.
 
 The admin application for the Gopi Crackers storefront. It is a standalone
 Vite + React 19 application: it shares no bundle, no origin and no router with
