@@ -13,7 +13,7 @@ import { backend, DemoError } from '@/demo/backend';
 /** True in this build: there is no live API behind the admin. */
 export const DEMO = true;
 
-const PASSCODE_KEY = 'gopi.admin.passcode';
+const PASSCODE_KEY = 'demo.admin.passcode';
 
 export { DemoError as ApiError };
 

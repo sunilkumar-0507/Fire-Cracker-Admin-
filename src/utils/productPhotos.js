@@ -1,5 +1,5 @@
 /**
- * The real Gopi Crackers product photography.
+ * The real Demo Crackers product photography.
  *
  * The library lives in this repository, under `src/assets`. In the monorepo
  * this file globs the storefront's copy instead, one folder up and across —
@@ -11,7 +11,7 @@
  * `@` alias — Vite resolves aliases in imports, not inside glob patterns.
  */
 const files = import.meta.glob(
-  '../assets/GOPI Crackers/**/*.{jfif,jpg,jpeg,png,webp}',
+  '../assets/products/**/*.{jfif,jpg,jpeg,png,webp}',
   {
     eager: true,
     // `no-inline` keeps small files out of the JS bundle. Vite would otherwise
@@ -22,7 +22,7 @@ const files = import.meta.glob(
   },
 );
 
-/** `"GOPI Crackers/BOMB/Classic Bomb.jfif"` → the built asset URL. */
+/** `"products/BOMB/Classic Bomb.jfif"` → the built asset URL. */
 export const PRODUCT_PHOTOS = Object.fromEntries(
   Object.entries(files).map(([path, url]) => [path.replace('../assets/', ''), url]),
 );

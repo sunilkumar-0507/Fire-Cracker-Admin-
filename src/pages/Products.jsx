@@ -28,7 +28,7 @@ const blank = (category) => ({
   name: '',
   slug: '',
   category,
-  brand: 'SKV Pyros',
+  brand: 'Demo Crackers',
   price: 0,
   mrp: 0,
   unit: '',

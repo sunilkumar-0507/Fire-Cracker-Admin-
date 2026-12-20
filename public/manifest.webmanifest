@@ -1,7 +1,7 @@
 {
-  "name": "SKV Pyros — Shop admin",
-  "short_name": "SKV Admin",
-  "description": "Orders, enquiries and stock for SKV Pyros.",
+  "name": "Demo Crackers — Shop admin",
+  "short_name": "Demo Admin",
+  "description": "Orders, enquiries and stock for Demo Crackers.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",

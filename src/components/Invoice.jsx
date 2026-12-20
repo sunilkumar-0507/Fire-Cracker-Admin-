@@ -17,8 +17,8 @@ import { Printer, X } from '@/components/icons';
 
 /** What the letterhead says when `/meta/brand` cannot be reached. */
 const FALLBACK_BRAND = {
-  name: 'SKV Pyros',
-  tagline: 'Sivakasi · Since 1994',
+  name: 'Demo Crackers',
+  tagline: 'Sivakasi · Demo store',
   phone: '',
   email: '',
   address: 'Sivakasi, Virudhunagar District, Tamil Nadu',

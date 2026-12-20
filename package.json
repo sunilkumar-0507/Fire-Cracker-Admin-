@@ -1,9 +1,9 @@
 {
-  "name": "gopi-crackers-admin",
+  "name": "demo-crackers-admin",
   "private": true,
   "version": "0.0.0",
   "type": "module",
-  "description": "Shop admin for Gopi Crackers. A separate application from the storefront; the two meet only at the API.",
+  "description": "Shop admin for Demo Crackers. A separate application from the storefront; the two meet only at the API.",
   "scripts": {
     "dev": "vite",
     "build": "vite build",

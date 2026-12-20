@@ -1,4 +1,4 @@
-# Gopi Crackers — shop admin (DEMO)
+# Demo Crackers — shop admin (DEMO)
 
 > **This repository is a demo.** The admin no longer talks to the live API.
 > Every call is answered in the browser by `src/demo/backend.js`: the catalogue
@@ -16,7 +16,7 @@
 >
 > The notes below describe the original, API-backed setup.
 
-The admin application for the Gopi Crackers storefront. It is a standalone
+The admin application for the Demo Crackers storefront. It is a standalone
 Vite + React 19 application: it shares no bundle, no origin and no router with
 the shop. The two meet only at the REST API.
 
@@ -51,7 +51,7 @@ The API is not in this repository. It has its own:
 [Fire_Cracker_API](https://github.com/sunilkumar-0507/Fire_Cracker_API).
 
 ```bash
-dotnet run --project GopiCrackers.Api      # from that repo
+dotnet run --project DemoCrackers.Api      # from that repo
 ```
 
 ## Passcode
@@ -64,7 +64,7 @@ refuses everyone rather than admitting everyone.
 Set your own, in the API repo:
 
 ```bash
-dotnet user-secrets set "Storefront:Admin:Passcode" "<passcode>" --project GopiCrackers.Api
+dotnet user-secrets set "Storefront:Admin:Passcode" "<passcode>" --project DemoCrackers.Api
 ```
 
 On a server it is an environment variable, `Storefront__Admin__Passcode`.
@@ -122,7 +122,7 @@ choosing the scales.
 
 ## The product photography
 
-`src/assets/GOPI Crackers` is this repository's **own copy** of the 123-file
+`src/assets/products` is this repository's **own copy** of the 123-file
 photo library, globbed by `src/utils/productPhotos.js` and hashed by the
 bundler. The photo picker chooses from what the build already ships — adding
 photography is a commit, not an upload.

@@ -38,7 +38,7 @@ export class DemoError extends Error {
 /* Helpers                                                                     */
 /* -------------------------------------------------------------------------- */
 
-const STORE_KEY = 'skv.admin.demo.v1';
+const STORE_KEY = 'demo.admin.v1';
 const DAY = 24 * 60 * 60 * 1000;
 
 const clone = (value) => JSON.parse(JSON.stringify(value));
@@ -98,7 +98,7 @@ const CITIES = [
   ['Chennai', 'Chennai', '600040'], ['Coimbatore', 'Coimbatore', '641002'],
   ['Madurai', 'Madurai', '625001'], ['Salem', 'Salem', '636007'],
   ['Tiruchirappalli', 'Tiruchirappalli', '620017'], ['Tirunelveli', 'Tirunelveli', '627002'],
-  ['Erode', 'Erode', '638001'], ['Sivakasi', 'Virudhunagar', '626123'],
+  ['Erode', 'Erode', '638001'], ['Sivakasi', 'Virudhunagar', '600000'],
 ];
 const FLOW = ['pending', 'confirmed', 'processing', 'ready', 'completed'];
 
@@ -209,7 +209,7 @@ const seed = () => {
     );
 
     orders.push({
-      orderId: offline ? `INV-${String(101 + i)}` : `SKV-${String(2401 + i)}`,
+      orderId: offline ? `INV-${String(101 + i)}` : `ORD-${String(2401 + i)}`,
       channel: offline ? 'offline' : 'online',
       name,
       phone: phoneFor(rand),
@@ -868,12 +868,12 @@ const readFile = (file) =>
   });
 
 export const BRAND = {
-  name: 'SKV Pyros',
-  tagline: 'Sivakasi · Since 1994',
-  phone: '+91 94874 79000',
-  email: 'skvpyros@gmail.com',
-  address: '14/3 Sattur Main Road, Sivakasi, Virudhunagar District, Tamil Nadu 626123',
-  licence: 'PESO Licence No. E/HQ/TN/22/1994 (S)',
+  name: 'Demo Crackers',
+  tagline: 'Sivakasi · Demo store',
+  phone: '+91 90000 00000',
+  email: 'hello@democrackers.example',
+  address: '12 Demo Street, Sivakasi, Tamil Nadu 600000',
+  licence: 'PESO Licence No. DEMO-0000',
 };
 
 export const backend = {

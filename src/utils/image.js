@@ -1,7 +1,7 @@
 /**
  * Image resolution.
  *
- * Products carry `images: ["GOPI Crackers/ROCKET/Baby Rocket.jfif", ...]` —
+ * Products carry `images: ["products/ROCKET/Baby Rocket.jfif", ...]` —
  * keys into the real photography shipped from `src/assets`. An absolute URL
  * (what a real API would send) is passed straight through to an `<img>`.
  * Anything else resolves to an art type, which the UI draws as the matching

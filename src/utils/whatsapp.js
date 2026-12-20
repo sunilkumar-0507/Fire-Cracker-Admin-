@@ -11,7 +11,7 @@ import { formatPrice } from './format';
  * without the greeting line, which names the shop and adds nothing here.
  */
 
-/** `98420 11994` → `919842011994`. A bare 10-digit number is taken as Indian. */
+/** `98765 43210` → `919876543210`. A bare 10-digit number is taken as Indian. */
 const whatsappDigits = (phone) => {
   const digits = (phone ?? '').replace(/\D/g, '');
   return digits.length === 10 ? `91${digits}` : digits;

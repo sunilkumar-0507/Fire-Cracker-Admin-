@@ -59,12 +59,12 @@ const NAV = [
  */
 const STOREFRONT_URL =
   import.meta.env.VITE_STOREFRONT_URL ??
-  (import.meta.env.DEV ? 'http://localhost:5173' : 'https://skvpyros.in');
+  (import.meta.env.DEV ? 'http://localhost:5173' : 'https://democrackers.example');
 
 const Sidebar = ({ onNavigate }) => (
   <nav className="flex h-full flex-col gap-1 p-3">
     <div className="mb-4 px-2 pt-2">
-      <p className="font-display text-lg font-semibold text-white">SKV Pyros</p>
+      <p className="font-display text-lg font-semibold text-white">Demo Crackers</p>
       <p className="text-[11px] uppercase tracking-[.18em] text-slate-500">Shop admin</p>
     </div>
 
@@ -98,7 +98,7 @@ const Sidebar = ({ onNavigate }) => (
         <ArrowUpRight size={13} />
         Open the shop
       </a>
-      <p className="px-3 pt-2 text-[11px] leading-relaxed text-slate-600">Sivakasi · Since 1994</p>
+      <p className="px-3 pt-2 text-[11px] leading-relaxed text-slate-600">Sivakasi · Demo store</p>
     </div>
   </nav>
 );

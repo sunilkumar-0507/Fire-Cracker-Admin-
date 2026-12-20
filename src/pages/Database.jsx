@@ -249,7 +249,7 @@ export const Database = () => {
 
       const link = document.createElement('a');
       link.href = url;
-      link.download = `skv-pyros-${stamp}.json`;
+      link.download = `demo-crackers-${stamp}.json`;
       link.click();
       URL.revokeObjectURL(url);
 

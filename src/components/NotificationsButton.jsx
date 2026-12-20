@@ -21,7 +21,7 @@ const COPY = {
   },
   'needs-home-screen': {
     title: 'Add the admin to your Home Screen',
-    hint: 'iPhone only sends notifications to web apps on the Home Screen. Tap Share → Add to Home Screen, open SKV Admin from there, and turn notifications on.',
+    hint: 'iPhone only sends notifications to web apps on the Home Screen. Tap Share → Add to Home Screen, open Demo Admin from there, and turn notifications on.',
   },
   unsupported: {
     title: 'Not available in this browser',

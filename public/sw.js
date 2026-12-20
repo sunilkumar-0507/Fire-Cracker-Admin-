@@ -20,7 +20,7 @@ self.addEventListener('push', (event) => {
     message = { body: event.data ? event.data.text() : '' };
   }
 
-  const title = message.title || 'SKV Pyros admin';
+  const title = message.title || 'Demo Crackers admin';
 
   event.waitUntil(
     self.registration.showNotification(title, {
