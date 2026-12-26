@@ -183,7 +183,7 @@ export const AdminLayout = () => {
                 Reload
               </Button>
               <Button variant="ghost" size="sm" onClick={signOut}>
-                Lock
+                Sign out
               </Button>
             </div>
           </header>

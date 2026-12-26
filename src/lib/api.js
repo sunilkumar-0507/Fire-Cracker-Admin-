@@ -6,7 +6,7 @@
  * localStorage. `adminApi` keeps exactly the shape the live REST client had,
  * so no screen had to change.
  *
- * Any passcode unlocks the demo.
+ * The demo has one fixed login, `DEMO_CREDENTIALS`, shown on the sign-in screen.
  */
 import { backend, DemoError } from '@/demo/backend';
 
@@ -16,6 +16,16 @@ export const DEMO = true;
 const PASSCODE_KEY = 'demo.admin.passcode';
 
 export { DemoError as ApiError };
+
+/**
+ * The demo's one login. Shown on the sign-in screen on purpose: this is sample
+ * data in the visitor's own browser, so there is nothing for it to protect.
+ */
+export const DEMO_CREDENTIALS = { username: 'demo@democrackers.example', password: 'Demo@123' };
+
+/** What the gate stores for a signed-in tab. */
+const credentialKey = (username, password) => `${String(username).trim().toLowerCase()}:${password}`;
+export const demoLogin = (username, password) => credentialKey(username, password);
 
 /* -------------------------------------------------------------------------- */
 /* The passcode                                                                */
@@ -86,11 +96,11 @@ const demo = wrap(backend);
 
 export const adminApi = {
   ...demo,
-  /** Any passcode unlocks the demo; an empty one does not. */
+  /** Only the demo credentials open the admin. */
   verify: () =>
-    adminPasscode.get()
+    adminPasscode.get() === credentialKey(DEMO_CREDENTIALS.username, DEMO_CREDENTIALS.password)
       ? demo.verify()
-      : Promise.reject(new DemoError('Enter any passcode to open the demo.', 401)),
+      : Promise.reject(new DemoError('That username or password is not correct.', 401)),
   analytics: (days = 30) => demo.analytics(days),
 };
 

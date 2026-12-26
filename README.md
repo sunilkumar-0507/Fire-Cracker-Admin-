@@ -4,7 +4,7 @@
 > Every call is answered in the browser by `src/demo/backend.js`: the catalogue
 > starts from the JSON in `src/demo/`, sample orders, enquiries, messages and
 > newsletter sign-ups are generated on first visit, and every change is saved
-> to the browser's `localStorage`. **Any passcode unlocks it.** Push
+> to the browser's `localStorage`. **Sign in with the demo credentials below.** Push
 > notifications are switched off. "Reset demo data" on the Database screen puts
 > everything back to the starting point.
 >
@@ -54,30 +54,20 @@ The API is not in this repository. It has its own:
 dotnet run --project DemoCrackers.Api      # from that repo
 ```
 
-## Passcode
+## Demo credentials
 
-The admin is guarded by one shared passcode, read by the API from
-`Storefront:Admin:Passcode`. `appsettings.json` ships it **empty**, which
-answers 503 to every admin endpoint — a deployment that forgets to set one
-refuses everyone rather than admitting everyone.
+| | |
+| --- | --- |
+| Username | `demo@democrackers.example` |
+| Password | `Demo@123` |
 
-Set your own, in the API repo:
+They are printed on the sign-in screen too, with a button that fills them in.
+Any other username or password is refused. The login is defined once, as
+`DEMO_CREDENTIALS` in `src/lib/api.js`. Change it there if you want a different one.
 
-```bash
-dotnet user-secrets set "Storefront:Admin:Passcode" "<passcode>" --project DemoCrackers.Api
-```
-
-On a server it is an environment variable, `Storefront__Admin__Passcode`.
-
-It is sent in plain text on every request, with no accounts, no sessions, no
-audit trail and no rate limiting. It keeps the admin out of casual reach on a
-shop's own network. **It is not authentication** — put something real in front
-of it before this is exposed to the internet. The seam to replace is the API's
-`Security/AdminOnlyAttribute.cs`.
-
-The passcode you type lives in `sessionStorage` and dies with the tab. It is
-verified against the API on every load rather than trusted, so a stale one
-re-prompts instead of failing mid-screen.
+There is no live data behind it. The catalogue and every order, enquiry and
+customer are sample data held in the browser, and customer phone numbers are in
+the fake `90000 0xxxx` range. Signing in lasts until the tab is closed.
 
 ## Screens
 

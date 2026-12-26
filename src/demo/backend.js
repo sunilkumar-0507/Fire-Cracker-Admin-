@@ -38,7 +38,7 @@ export class DemoError extends Error {
 /* Helpers                                                                     */
 /* -------------------------------------------------------------------------- */
 
-const STORE_KEY = 'demo.admin.v1';
+const STORE_KEY = 'demo.admin.v2';
 const DAY = 24 * 60 * 60 * 1000;
 
 const clone = (value) => JSON.parse(JSON.stringify(value));
@@ -102,7 +102,12 @@ const CITIES = [
 ];
 const FLOW = ['pending', 'confirmed', 'processing', 'ready', 'completed'];
 
-const phoneFor = (rand) => `9${String(Math.floor(rand() * 1e9)).padStart(9, '0')}`;
+/**
+ * Obviously fake numbers (90000 0xxxx), so no sample row can belong to a real
+ * person. `rand` is accepted for the call sites and not needed.
+ */
+let fakePhone = 0;
+const phoneFor = () => `900000${String((fakePhone += 1) % 10000).padStart(4, '0')}`;
 
 const priceLines = (products, combos, lines) => {
   const items = [];
@@ -143,6 +148,7 @@ const totalsFor = (items, coupon) => {
 };
 
 const seed = () => {
+  fakePhone = 0;
   const rand = prng(2026);
   const products = clone(seedProducts);
   const combos = clone(seedCombos);

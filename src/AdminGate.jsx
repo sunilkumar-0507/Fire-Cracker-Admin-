@@ -1,28 +1,23 @@
 import { useEffect, useState } from 'react';
-import { adminApi, adminPasscode } from '@/lib/api';
+import { adminApi, adminPasscode, demoLogin, DEMO_CREDENTIALS } from '@/lib/api';
 import { Button, Field, Input } from '@/ui';
 import { Lock } from '@/components/icons';
 
 /**
- * The passcode screen.
+ * The sign-in screen — DEMO build.
  *
- * It does not decide anything on its own — it asks the API. A passcode is
- * "correct" only because `GET /api/admin/summary` accepted it, so there is no
- * client-side check to bypass and nothing useful cached in the browser. The
- * passcode itself lives in `sessionStorage` and dies with the tab.
- *
- * This is a shared passcode, sent in plain text, with no accounts and no rate
- * limiting. It keeps the admin out of casual reach on a shop's own network. It
- * is not authentication, and the API says so too — see AdminOnlyAttribute.
+ * The demo has one fixed login (`DEMO_CREDENTIALS` in lib/api.js). It is
+ * printed on this screen, with a button that fills it in, because the admin
+ * holds only sample data kept in the visitor's own browser. The signed-in state
+ * lives in `sessionStorage` and dies with the tab.
  */
 export const AdminGate = ({ children }) => {
   const [status, setStatus] = useState('checking');
-  const [value, setValue] = useState('');
+  const [username, setUsername] = useState('');
+  const [password, setPassword] = useState('');
   const [error, setError] = useState('');
 
-  // A passcode already in sessionStorage is verified rather than trusted, so a
-  // stale one from before a passcode change re-prompts instead of 401-ing on
-  // whatever the first screen happens to load.
+  // A login already in sessionStorage is checked again rather than trusted.
   useEffect(() => {
     let cancelled = false;
 
@@ -50,7 +45,7 @@ export const AdminGate = ({ children }) => {
     event.preventDefault();
     setStatus('submitting');
     setError('');
-    adminPasscode.set(value.trim());
+    adminPasscode.set(demoLogin(username, password));
 
     try {
       await adminApi.verify();
@@ -58,15 +53,20 @@ export const AdminGate = ({ children }) => {
     } catch (err) {
       adminPasscode.clear();
       setStatus('locked');
-      setError(
-        err.status === 401
-          ? 'That passcode was not accepted.'
-          : err.message,
-      );
+      setError(err.message);
     }
   };
 
+  const fillDemo = () => {
+    setUsername(DEMO_CREDENTIALS.username);
+    setPassword(DEMO_CREDENTIALS.password);
+    setError('');
+  };
+
   if (status === 'open') return children;
+
+  const busy = status === 'checking' || status === 'submitting';
+  const inputClass = 'border-slate-600 bg-slate-900 text-white placeholder:text-slate-500';
 
   return (
     <div className="grid min-h-screen place-items-center bg-slate-900 px-4">
@@ -80,23 +80,37 @@ export const AdminGate = ({ children }) => {
 
         <h1 className="mt-4 text-lg font-semibold text-white">Demo Crackers admin</h1>
         <p className="mt-1 text-sm text-slate-400">
-          Enter the shop passcode to manage products, discounts and orders.
+          Sign in to manage products, discounts and orders.
         </p>
 
-        <div className="mt-5">
-          <Field label={<span className="text-slate-300">Passcode</span>} error={error}>
+        <div className="mt-5 grid gap-3">
+          <Field label={<span className="text-slate-300">Username</span>}>
+            <Input
+              type="email"
+              value={username}
+              autoFocus
+              autoComplete="username"
+              disabled={busy}
+              onChange={(e) => {
+                setUsername(e.target.value);
+                setError('');
+              }}
+              className={inputClass}
+              placeholder="demo@democrackers.example"
+            />
+          </Field>
+          <Field label={<span className="text-slate-300">Password</span>} error={error}>
             <Input
               type="password"
-              value={value}
-              autoFocus
+              value={password}
               autoComplete="current-password"
-              disabled={status === 'checking' || status === 'submitting'}
+              disabled={busy}
               onChange={(e) => {
-                setValue(e.target.value);
+                setPassword(e.target.value);
                 setError('');
               }}
               error={error}
-              className="border-slate-600 bg-slate-900 text-white placeholder:text-slate-500"
+              className={inputClass}
               placeholder="••••••••"
             />
           </Field>
@@ -106,15 +120,31 @@ export const AdminGate = ({ children }) => {
           type="submit"
           variant="accent"
           className="mt-4 w-full"
-          busy={status === 'submitting' || status === 'checking'}
-          disabled={!value.trim()}
+          busy={busy}
+          disabled={!username.trim() || !password}
         >
-          Unlock
+          Sign in
         </Button>
 
+        <div className="mt-5 rounded-xl border border-amber-400/30 bg-amber-400/10 p-3.5 text-xs text-amber-100">
+          <p className="font-semibold text-amber-300">Demo credentials</p>
+          <dl className="mt-2 grid grid-cols-[auto_1fr] gap-x-3 gap-y-1">
+            <dt className="text-amber-200/70">Username</dt>
+            <dd className="font-mono">{DEMO_CREDENTIALS.username}</dd>
+            <dt className="text-amber-200/70">Password</dt>
+            <dd className="font-mono">{DEMO_CREDENTIALS.password}</dd>
+          </dl>
+          <button
+            type="button"
+            onClick={fillDemo}
+            className="mt-3 text-xs font-semibold text-amber-300 underline underline-offset-2 hover:text-amber-200"
+          >
+            Fill in the demo credentials
+          </button>
+        </div>
+
         <p className="mt-4 text-[11px] leading-relaxed text-slate-500">
-          This is a demo. Type any passcode to look around — the data is sample data
-          and every change stays in this browser.
+          This is a demo with sample data only. Every change stays in this browser.
         </p>
       </form>
     </div>
